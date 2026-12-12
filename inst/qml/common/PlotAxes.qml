@@ -26,6 +26,9 @@ Group
 	property string baseName
 	property bool multiplePanels: true
 	property bool allowNegativeY: false
+	property bool allowCustom: true
+	property bool positiveX: false
+	property bool positiveY: false
 
 	RadioButtonGroup
 	{
@@ -39,6 +42,7 @@ Group
 			value: "free"
 			label: qsTr("Automatic")
 			checked: true
+			id: automaticAxes
 		}
 		RadioButton
 		{
@@ -50,8 +54,12 @@ Group
 		{
 			value: "custom"
 			label: qsTr("Custom axes")
+			enabled: allowCustom
 		}
 	}
+
+	onMultiplePanelsChanged: if (!multiplePanels && axes.value === "fixed") automaticAxes.checked = true
+	onAllowCustomChanged: if (!allowCustom && axes.value === "custom") automaticAxes.checked = true
 
 	Group
 	{
@@ -95,8 +103,10 @@ Group
 				name: baseName + "CustomAxesXMin"
 				id: customAxesXMin
 				fieldWidth: customAxesLayout.dbWidth
-				defaultValue: 0.00
-				negativeValues: true
+				defaultValue: positiveX ? 0.000001 : 0
+				negativeValues: !positiveX
+				min: positiveX ? 0.000001 : -Infinity
+				decimals: 6
 				max: customAxesXMax.value
 			}
 			Item { }
@@ -106,8 +116,9 @@ Group
 				id: customAxesXMax
 				fieldWidth: customAxesLayout.dbWidth
 				defaultValue: 1.00
-				negativeValues: true
-				min: customAxesXMin.value
+				negativeValues: !positiveX
+				decimals: 6
+				min: Math.max(customAxesXMin.value, positiveX ? 0.000001 : -Infinity)
 			}
 
 			// Row 2: y axis
@@ -121,8 +132,10 @@ Group
 				name: baseName + "CustomAxesYMin"
 				id: customAxesYMin
 				fieldWidth: customAxesLayout.dbWidth
-				defaultValue: 0.00
-				negativeValues: allowNegativeY
+				defaultValue: positiveY ? 0.000001 : 0
+				negativeValues: allowNegativeY && !positiveY
+				min: positiveY ? 0.000001 : (allowNegativeY ? -Infinity : 0)
+				decimals: 6
 				max: customAxesYMax.value
 			}
 			Item { }
@@ -132,8 +145,9 @@ Group
 				id: customAxesYMax
 				fieldWidth: customAxesLayout.dbWidth
 				defaultValue: 1.00
-				negativeValues: allowNegativeY
-				min: customAxesYMin.value
+				negativeValues: allowNegativeY && !positiveY
+				decimals: 6
+				min: Math.max(customAxesYMin.value, positiveY ? 0.000001 : -Infinity)
 			}
 		}
 	}

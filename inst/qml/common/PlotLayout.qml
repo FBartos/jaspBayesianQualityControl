@@ -26,12 +26,15 @@ Group
 	id: root
 	property	string	baseName: "priorAndPosteriorInferencePosteriorDistribution"
 	property	string	baseLabel: qsTr("Posterior distribution")
+	property string plotInfo: qsTr("Display the distribution or sequential estimates, with the selected annotations.")
 	property bool hasMode: true
 	property bool pointEstimateChecked: false
 	property	bool	hasPrior: 		true
 	property	bool	hasEstimate: 	true
 	property	bool	hasCi: 			true
 	property	bool	hasInterval: 		false
+	property bool showIntervalBounds: true
+	property bool showPpmIntervalBounds: false
 
 	readonly property alias checked:	mainCheckBox.checked
 
@@ -40,7 +43,7 @@ Group
 		id:							mainCheckBox
 		name: 						baseName
 		label: 						baseLabel
-		info: qsTr("Display the distribution or sequential estimates, with the selected annotations.")
+		info: root.plotInfo
 
 		// Keep plot-specific options together below the plot checkbox
 		Group
@@ -85,7 +88,7 @@ Group
 					{
 						name:				baseName + "Ci"
 						label:				qsTr("CI")
-						info: qsTr("Show a central, highest posterior density (HPD), or custom interval.")
+						info: qsTr("Show a central interval, a shortest contiguous credible interval (HPD), or a custom interval.")
 						id:					posteriorPlotIndividualCI
 						childrenOnSameRow:	true
 
@@ -149,11 +152,11 @@ Group
 
 			Group
 			{
-				enabled:			hasInterval
-				visible:			hasInterval
+				enabled:			hasInterval && showIntervalBounds
+				visible:			hasInterval && showIntervalBounds
 
-				title:		qsTr("Interval")
-				info: qsTr("Calculate the probability that each capability metric lies between these bounds.")
+				title:		qsTr("Capability index interval")
+				info: qsTr("Calculate the probability that each selected capability index lies between these bounds, including both endpoints.")
 
 				columns: 2
 				FormulaField
@@ -178,13 +181,50 @@ Group
 				}
 			}
 
+			Group
+			{
+				title: qsTr("PPM interval")
+				columns: 2
+				visible: hasInterval && showPpmIntervalBounds && mainCheckBox.checked
+				enabled: visible
+				info: qsTr("At each update, calculate the probability that PPM is within these bounds, including both endpoints. Enter values between 0 and 1,000,000 PPM.")
+
+				DoubleField
+				{
+					id: ppmLower
+					name: baseName + "PpmLower"
+					isBound: hasInterval
+					label: qsTr("Lower")
+					info: qsTr("Smallest PPM in the interval. Use zero to include all values up to the upper bound.")
+					defaultValue: 0
+					min: 0
+					max: ppmUpper.value
+					decimals: 9
+					fieldWidth: 105
+				}
+
+				DoubleField
+				{
+					id: ppmUpper
+					name: baseName + "PpmUpper"
+					isBound: hasInterval
+					label: qsTr("Upper")
+					info: qsTr("Largest PPM in the interval.")
+					defaultValue: 2700
+					min: ppmLower.value
+					max: 1000000
+					decimals: 9
+					fieldWidth: 105
+				}
+			}
+
 			CheckBox
 			{
 				enabled:	hasPrior
 				visible:	hasPrior
 				name:		baseName + "ShowPriorDistribution"
 				label:		qsTr("Show prior distribution")
-				info: qsTr("Overlay the prior distribution for comparison with the posterior distribution.")
+				info: qsTr("Overlay the prior distribution as a dashed line for comparison with the posterior distribution.")
 				checked:	false
 			}
 		}

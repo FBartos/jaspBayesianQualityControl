@@ -17,3 +17,8 @@
 
 ## Added
 * Bayesian process capability study
+* Display controls for points, lines, and a marginal distribution in the standalone time-series plot.
+
+## Changed
+* Sequential process capability plots default to five cumulative bins. Per-observation updates remain available.
+* PPM uses its own process criteria and logarithmic value axes.

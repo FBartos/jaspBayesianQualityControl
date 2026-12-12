@@ -14,6 +14,7 @@ jobs:
   unit-tests:
     # this ensures the action is not run twice when creating a pull request from within the same repository
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
-    uses: jasp-stats/jasp-actions/.github/workflows/unittests.yml@v1
+    uses: vandenman/jasp-actions/.github/workflows/unittests.yml@fix_jags
     with:
-      needs_JAGS:   false
+      needs_JAGS: true
+      jags_version: '4.3.2'
