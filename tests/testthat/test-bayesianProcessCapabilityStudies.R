@@ -46,6 +46,8 @@ test_that("Capability table results match", {
 })
 
 test_that("Interval table results match", {
+  # Capability-index probabilities use right = FALSE. Each finite upper
+  # cutoff belongs to the next interval, so these labels end in ")".
   table <- results[["results"]][["bpcsIntervalTable"]]
   jaspTools::expect_snapshot_table(table, "interval")
 })

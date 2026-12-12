@@ -23,25 +23,25 @@
       {
         "format": "sf:4;dp:3",
         "name": "interval1",
-        "title": "Incapable (-Inf, 1]",
+        "title": "Incapable (-Inf, 1)",
         "type": "number"
       },
       {
         "format": "sf:4;dp:3",
         "name": "interval2",
-        "title": "Capable [1, 1.33]",
+        "title": "Capable [1, 1.33)",
         "type": "number"
       },
       {
         "format": "sf:4;dp:3",
         "name": "interval3",
-        "title": "Satisfactory [1.33, 1.5]",
+        "title": "Satisfactory [1.33, 1.5)",
         "type": "number"
       },
       {
         "format": "sf:4;dp:3",
         "name": "interval4",
-        "title": "Excellent [1.5, 2]",
+        "title": "Excellent [1.5, 2)",
         "type": "number"
       },
       {
