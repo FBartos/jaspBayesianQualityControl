@@ -64,3 +64,5 @@ _processedLockFile.lock
 .mcp.json
 .claude/settings.local.json
 .vscode/
+
+/CLAUDE.md
