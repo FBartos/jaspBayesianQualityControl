@@ -1,0 +1,57 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "interval1": 0.04664375681950097,
+      "interval2": 0.9527983660658194,
+      "interval3": 0.000557870362643391,
+      "interval4": 6.752036209418983e-09,
+      "interval5": 2.9202701080420954e-36,
+      "metric": "Cpk"
+    }
+  ],
+  "footnotes": [],
+  "name": "bpcsIntervalTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "metric",
+        "title": "Capability\nMeasure",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "interval1",
+        "title": "Incapable (-Inf, 1)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "interval2",
+        "title": "Capable [1, 1.33)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "interval3",
+        "title": "Satisfactory [1.33, 1.5)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "interval4",
+        "title": "Excellent [1.5, 2)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "interval5",
+        "title": "Super [2,  Inf)",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Interval Table"
+}

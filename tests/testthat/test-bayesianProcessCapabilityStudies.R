@@ -41,27 +41,15 @@ options <- getOptions(
 results <- runBpcs(options)
 
 test_that("Capability table results match", {
-  table <- results[["results"]][["bpcsCapabilityTable"]][["data"]]
-  jaspTools::expect_equal_tables(table, list(
-    0.892408, 1.11478, 1.11273, "Cp",  0.116536, 1.34885,
-    0.878717, 1.12527, 1.12353, "Cpu", 0.128386, 1.38174,
-    0.861537, 1.10430, 1.10260, "Cpl", 0.126380, 1.35671,
-    0.841092, 1.07289, 1.07131, "Cpk", 0.120584, 1.31363,
-    0.879366, 1.10150, 1.09942, "Cpc", 0.116463, 1.33551,
-    0.879600, 1.10165, 1.09955, "Cpm", 0.116425, 1.33559
-  ))
+  table <- results[["results"]][["bpcsCapabilityTable"]]
+  jaspTools::expect_snapshot_table(table, "capability")
 })
 
 test_that("Interval table results match", {
-  table <- results[["results"]][["bpcsIntervalTable"]][["data"]]
-  jaspTools::expect_equal_tables(table, list(
-    0.162688, 0.801978, 0.0345456, 0.000787773, 2.08779e-12, "Cp",
-    0.164917, 0.777397, 0.0553538, 0.00233233,  1.74985e-08, "Cpu",
-    0.206016, 0.754619, 0.0381345, 0.00123057,  1.61571e-08, "Cpl",
-    0.275641, 0.706009, 0.0180258, 0.000324874, 5.26416e-13, "Cpk",
-    0.193233, 0.779048, 0.0271703, 0.000548383, 1.06996e-12, "Cpc",
-    0.192811, 0.779428, 0.0272111, 0.000549263, 1.06983e-12, "Cpm"
-  ))
+  # Capability-index probabilities use right = FALSE. Each finite upper
+  # cutoff belongs to the next interval, so these labels end in ")".
+  table <- results[["results"]][["bpcsIntervalTable"]]
+  jaspTools::expect_snapshot_table(table, "interval")
 })
 
 test_that("Time series plot matches", {
@@ -83,8 +71,9 @@ test_that("Sequential point estimate plot matches", {
 # Other priors ----
 test_that("Unit information prior gives the expected capability table", {
   results <- runBpcs(getOptions(priorDistribution = "unitInformation"))
-  table   <- results[["results"]][["bpcsCapabilityTable"]][["data"]]
-  jaspTools::expect_equal_tables(table, list(0.814427, 1.05527, 1.05346, "Cpk", 0.125548, 1.30638))
+  snapshotTableNode <- results[["results"]][["bpcsCapabilityTable"]]
+  table   <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "unit-information-prior-gives-the-expected-capability-table")
 })
 
 test_that("Dependent custom prior gives the expected capability table", {
@@ -93,8 +82,9 @@ test_that("Dependent custom prior gives the expected capability table", {
     priorDistributionsCustomSpecification  = "dependent",
     priorDistributionsCustomDependentMeanMu = 10
   ))
-  table <- results[["results"]][["bpcsCapabilityTable"]][["data"]]
-  jaspTools::expect_equal_tables(table, list(0.830006, 1.07148, 1.06969, "Cpk", 0.125848, 1.32312))
+  snapshotTableNode <- results[["results"]][["bpcsCapabilityTable"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "dependent-custom-prior-gives-the-expected-capability-table")
 })
 
 # MCMC draws differ across platforms, so only check that the outputs are filled ----
@@ -155,8 +145,7 @@ test_that("A lower limit above the upper limit gives an error", {
 
 test_that("Arithmetic specification limits are evaluated, other text is rejected", {
   results <- runBpcs(getOptions(capabilitySpecificationLowerLimit = "10 - 2*1"))
-  jaspTools::expect_equal_tables(results[["results"]][["bpcsCapabilityTable"]][["data"]],
-                                 list(0.841092, 1.07289, 1.07131, "Cpk", 0.120584, 1.31363))
+  jaspTools::expect_snapshot_table(results[["results"]][["bpcsCapabilityTable"]], "arithmetic-specification-limits-are-evaluated-other-text-is-rejected")
 
   results <- runBpcs(getOptions(capabilitySpecificationLowerLimit = "abc"))
   expect_equal(results[["status"]], "validationError")

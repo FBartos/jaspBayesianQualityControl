@@ -1,0 +1,91 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "lower": 1.2100253408452966,
+      "mean": 1.3948042371977172,
+      "median": 1.3936992353757387,
+      "metric": "Cp",
+      "sd": 0.09590791292470854,
+      "upper": 1.585864667493763
+    },
+    {
+      "lower": 1.3078823289170092,
+      "mean": 1.5194710194453678,
+      "median": 1.5183763615900896,
+      "metric": "Cpu",
+      "sd": 0.10956923436580017,
+      "upper": 1.7372791542877983
+    },
+    {
+      "lower": 1.089682922927547,
+      "mean": 1.2701374549500664,
+      "median": 1.269256822497061,
+      "metric": "Cpl",
+      "sd": 0.09336408635719119,
+      "upper": 1.4555931933706623
+    },
+    {
+      "lower": 1.0896819950212049,
+      "mean": 1.2701353560323503,
+      "median": 1.2692547492598774,
+      "metric": "Cpk",
+      "sd": 0.0933634443046671,
+      "upper": 1.4555898240317235
+    },
+    {
+      "lower": 1.1271967524771944,
+      "mean": 1.2995054457150501,
+      "median": 1.298385201034498,
+      "metric": "Cpc",
+      "sd": 0.08957310105074665,
+      "upper": 1.4781822001455907
+    }
+  ],
+  "footnotes": [],
+  "name": "bpcsCapabilityTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "metric",
+        "title": "Measure",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "median",
+        "title": "Median",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sd",
+        "title": "Std",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower",
+        "overTitle": "95% Credible Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper",
+        "overTitle": "95% Credible Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Capability Table"
+}

@@ -14,15 +14,13 @@ test_that("bayesianProcessCapabilityStudies (analysis 1) results match", {
   set.seed(1)
   results <- jaspTools::runAnalysis("bayesianProcessCapabilityStudies", dataset, opts)
 
-  table <- results[["results"]][["bpcsCapabilityTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(0.936552780628996, 1.16166111505186, 1.16021685045898, "Cpk",
-     0.116981783832734, 1.39498212759317))
+  snapshotTableNode <- results[["results"]][["bpcsCapabilityTable"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-1-bpcs-capability")
 
-  table <- results[["results"]][["bpcsIntervalTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(0.0817257229754818, 0.841367013008953, 0.074432360656316, 0.00247490334817244,
-     1.10769215995781e-11, "Cpk"))
+  snapshotTableNode <- results[["results"]][["bpcsIntervalTable"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-1-bpcs-interval")
 
   plotName <- results[["results"]][["priorAndPosteriorInferencePosteriorDistribution"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
@@ -45,10 +43,9 @@ test_that("bayesianProcessCapabilityStudies (analysis 2) results match", {
   set.seed(1)
   results <- jaspTools::runAnalysis("bayesianProcessCapabilityStudies", dataset, opts)
 
-  table <- results[["results"]][["bpcsCapabilityTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(0.936552780628996, 1.16166111505186, 1.16021685045898, "Cpk",
-     0.116981783832734, 1.39498212759317))
+  snapshotTableNode <- results[["results"]][["bpcsCapabilityTable"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-2-bpcs-capability")
 
   plotName <- results[["results"]][["priorAndPosteriorInferencePosteriorDistribution"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
@@ -71,15 +68,13 @@ test_that("bayesianProcessCapabilityStudies (analysis 3) results match", {
   set.seed(1)
   results <- jaspTools::runAnalysis("bayesianProcessCapabilityStudies", dataset, opts)
 
-  table <- results[["results"]][["bpcsCapabilityTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(0.936552780628996, 1.16166111505186, 1.16021685045898, "Cpk",
-     0.116981783832734, 1.39498212759317))
+  snapshotTableNode <- results[["results"]][["bpcsCapabilityTable"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-3-bpcs-capability")
 
-  table <- results[["results"]][["bpcsIntervalTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(0.0817257229754818, 0.841367013008953, 0.074432360656316, 0.00247490334817244,
-     1.10769215995781e-11, "Cpk"))
+  snapshotTableNode <- results[["results"]][["bpcsIntervalTable"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-3-bpcs-interval")
 
   plotName <- results[["results"]][["priorAndPosteriorInferencePosteriorDistribution"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]

@@ -1,0 +1,89 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "interval1": 7.066245710683616e-06,
+      "interval2": 0.25174848856318793,
+      "interval3": 0.6113050915815694,
+      "interval4": 0.13693935234951252,
+      "interval5": 1.2600195046786425e-09,
+      "metric": "Cp"
+    },
+    {
+      "interval1": 2.8057914937925495e-07,
+      "interval2": 0.04006183517804345,
+      "interval3": 0.39326636740706944,
+      "interval4": 0.5666597975362886,
+      "interval5": 1.1719299449208794e-05,
+      "metric": "Cpu"
+    },
+    {
+      "interval1": 0.001486362242351245,
+      "interval2": 0.7395092167321023,
+      "interval3": 0.25119348856929047,
+      "interval4": 0.00781092856530376,
+      "interval5": 3.890952116059055e-09,
+      "metric": "Cpl"
+    },
+    {
+      "interval1": 0.0014863917426812358,
+      "interval2": 0.7395178009089802,
+      "interval3": 0.2511856916301238,
+      "interval4": 0.007810111827485776,
+      "interval5": 3.890729072253408e-09,
+      "metric": "Cpk"
+    },
+    {
+      "interval1": 0.00023686628940982214,
+      "interval2": 0.6370116998405078,
+      "interval3": 0.348573913024023,
+      "interval4": 0.01417752084588557,
+      "interval5": 1.7380654154096898e-13,
+      "metric": "Cpc"
+    }
+  ],
+  "footnotes": [],
+  "name": "bpcsIntervalTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "metric",
+        "title": "Capability\nMeasure",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "interval1",
+        "title": "Incapable (-Inf, 1)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "interval2",
+        "title": "Capable [1, 1.33)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "interval3",
+        "title": "Satisfactory [1.33, 1.5)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "interval4",
+        "title": "Excellent [1.5, 2)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "interval5",
+        "title": "Super [2,  Inf)",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Interval Table"
+}

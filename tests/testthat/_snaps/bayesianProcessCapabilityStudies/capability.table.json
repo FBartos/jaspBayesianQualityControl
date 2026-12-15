@@ -1,0 +1,99 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "lower": 0.892407794914031,
+      "mean": 1.1147844875677886,
+      "median": 1.1127289321076104,
+      "metric": "Cp",
+      "sd": 0.11653624828308755,
+      "upper": 1.3488523001626551
+    },
+    {
+      "lower": 0.8787171842075799,
+      "mean": 1.1252687702484863,
+      "median": 1.123525789704393,
+      "metric": "Cpu",
+      "sd": 0.12838554226453577,
+      "upper": 1.381742180399503
+    },
+    {
+      "lower": 0.8615370182994577,
+      "mean": 1.104300204887091,
+      "median": 1.102600176353166,
+      "metric": "Cpl",
+      "sd": 0.1263801984855655,
+      "upper": 1.3567146890984092
+    },
+    {
+      "lower": 0.8410918975590621,
+      "mean": 1.0728869742267058,
+      "median": 1.0713062107525828,
+      "metric": "Cpk",
+      "sd": 0.12058376506330724,
+      "upper": 1.3136322138892031
+    },
+    {
+      "lower": 0.8793662987155021,
+      "mean": 1.1015047957753148,
+      "median": 1.0994178626606894,
+      "metric": "Cpc",
+      "sd": 0.11646348463722685,
+      "upper": 1.335513856322117
+    },
+    {
+      "lower": 0.8796004702758041,
+      "mean": 1.1016465099739987,
+      "median": 1.0995540559830668,
+      "metric": "Cpm",
+      "sd": 0.11642478856177196,
+      "upper": 1.3355944788147183
+    }
+  ],
+  "footnotes": [],
+  "name": "bpcsCapabilityTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "metric",
+        "title": "Measure",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "median",
+        "title": "Median",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sd",
+        "title": "Std",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower",
+        "overTitle": "95% Credible Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper",
+        "overTitle": "95% Credible Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Capability Table"
+}
