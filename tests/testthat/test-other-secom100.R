@@ -6,7 +6,7 @@ context("Other: secom100")
 test_that("bayesianProcessCapabilityStudies results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "secom100.jasp")
+  jaspFile <- jaspTools::examplePath("secom100.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 
