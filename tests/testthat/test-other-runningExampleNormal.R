@@ -6,7 +6,7 @@ context("Other: runningExampleNormal")
 test_that("bayesianProcessCapabilityStudies (analysis 1) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "runningExampleNormal.jasp")
+  jaspFile <- jaspTools::examplePath("runningExampleNormal.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[1]]
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 
@@ -35,7 +35,7 @@ test_that("bayesianProcessCapabilityStudies (analysis 1) results match", {
 test_that("bayesianProcessCapabilityStudies (analysis 2) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "runningExampleNormal.jasp")
+  jaspFile <- jaspTools::examplePath("runningExampleNormal.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[2]]
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 
@@ -60,7 +60,7 @@ test_that("bayesianProcessCapabilityStudies (analysis 2) results match", {
 test_that("bayesianProcessCapabilityStudies (analysis 3) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "runningExampleNormal.jasp")
+  jaspFile <- jaspTools::examplePath("runningExampleNormal.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[3]]
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 
